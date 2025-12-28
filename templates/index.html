@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Detection - AI Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Brain Tumor <span class="gradient-text">Detection</span></h1>
+            <p>Advanced MRI Analysis powered by Deep Learning</p>
+        </header>
+
+        <section class="upload-section glass">
+            <div id="drop-area">
+                <form class="my-form">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 16V8M12 8L9 11M12 8L15 11M3 15V16C3 18.2091 4.79086 20 7 20H17C19.2091 20 21 18.2091 21 16V15M3 9V8C3 5.79086 4.79086 4 7 4H17C19.2091 4 21 5.79086 21 8V9"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p>Drag and drop your scan or</p>
+                    <input type="file" id="fileElem" accept="image/*" onchange="handleFiles(this.files)">
+                    <label class="button primary" for="fileElem">Choose MRI Scan</label>
+                </form>
+                <div id="gallery"></div>
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing Neural Patterns...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-section hidden glass">
+            <div class="result-grid">
+                <div class="result-image-container">
+                    <h3>MRI Scan</h3>
+                    <img id="mri-preview" src="" alt="MRI Preview">
+                </div>
+                <div class="result-details">
+                    <div class="status-badge" id="result-badge">Negative</div>
+                    <h2 id="result-title">No Tumor Detected</h2>
+                    <div class="confidence-container">
+                        <span class="conf-label">Confidence:</span>
+                        <div class="conf-bar-bg">
+                            <div id="conf-bar" class="conf-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="conf-text">98%</span>
+                    </div>
+                    <p id="result-desc" class="description"></p>
+                    <div class="medical-note">
+                        <strong>Clinical Details:</strong>
+                        <p id="result-details"></p>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <span class="info-icon">📋</span>
+                            <h4>Common Symptoms</h4>
+                            <p id="result-symptoms"></p>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-icon">🔍</span>
+                            <h4>Imaging Characteristics</h4>
+                            <p id="result-imaging"></p>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-icon">⚡</span>
+                            <h4>Typical Treatment</h4>
+                            <p id="result-treatment"></p>
+                        </div>
+                    </div>
+                    <button class="button secondary" onclick="resetUI()">Reset Analysis</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Medical AI Analysis System</strong></p>
+            <p class="disclaimer">Disclaimer: This tool is for research assistance only and should not be used as a
+                substitute for professional medical diagnosis or consultation.</p>
+
+
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
